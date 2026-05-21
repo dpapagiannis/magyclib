@@ -20,17 +20,9 @@ matplotlib = [
     {version = ">=3.6.0,<3.8.0", python = ">=3.8,<3.9"},
     {version = "^3.8.0", python = ">=3.9"},
 ]
-jax = [
-    {version = ">=0.4.1,<0.4.14", python = ">=3.8,<3.9"},
-    {version = ">=0.4.14,<0.4.31", python = ">=3.9,<3.10"},
-    {version = "^0.4.31", python = ">=3.10"},
-]
-jaxlib = [
-    {version = ">=0.4.1,<0.4.14", python = ">=3.8,<3.9"},
-    {version = ">=0.4.14,<0.4.31", python = ">=3.9,<3.10"},
-    {version = "^0.4.31", python = ">=3.10"},
-]
 pyproj = "^3.7.2"
+jax = "^0.10.1"
+jaxlib = "^0.10.1"
 
 [tool.poetry.group.dev.dependencies]
 flake8 = [

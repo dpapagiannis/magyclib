@@ -10,14 +10,19 @@ Functions:
 Authors: Sebastián Rodríguez-Martínez
 Contact: srodriguez@mbari.org
 """
+
 import warnings
 from typing import Tuple, Union
 
 import numpy as np
 
 
-def twostep_hi(magnetic_field: Union[np.ndarray, list], reference_magnetic_field: Union[np.ndarray, list],
-               max_iterations: int = 2000, measurement_noise_std: float = 1e-3) -> Tuple[np.ndarray, np.ndarray]:
+def twostep_hi(
+    magnetic_field: Union[np.ndarray, list],
+    reference_magnetic_field: Union[np.ndarray, list],
+    max_iterations: int = 2000,
+    measurement_noise_std: float = 1e-3,
+) -> Tuple[np.ndarray, np.ndarray]:
     """
     The TWOSTEP method proposes a fast, robust algorithm for estimating magnetometer
     biases when the attitude is unknown. This algorithm combines the convergence
@@ -169,8 +174,12 @@ def twostep_hi(magnetic_field: Union[np.ndarray, list], reference_magnetic_field
     return hard_iron.flatten(), calibrated_magnetic_field
 
 
-def twostep_hsi(magnetic_field: Union[np.ndarray, list], reference_magnetic_field: Union[np.ndarray, list],
-                max_iterations: int = 2000, measurement_noise_std: float = 1e-3) -> Tuple[np.ndarray, np.ndarray]:
+def twostep_hsi(
+    magnetic_field: Union[np.ndarray, list],
+    reference_magnetic_field: Union[np.ndarray, list],
+    max_iterations: int = 2000,
+    measurement_noise_std: float = 1e-3,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     The TWOSTEP method proposes a fast, robust algorithm for estimating magnetometer
     biases when the attitude is unknown. This algorithm combines the convergence
@@ -484,9 +493,7 @@ def _TS_fisher_center(sigma_sq_bar: float, L_bar: np.ndarray, dbsqdtheta_p: np.n
     Returns:
         I_fisher_bar (np.ndarray): The center of the Fisher matrix as a (9, 9) numpy array.
     """
-    I_fisher_bar = (
-        (L_bar.reshape(-1, 1) - dbsqdtheta_p) @ ((L_bar.reshape(-1, 1) - dbsqdtheta_p).T)
-    ) / sigma_sq_bar
+    I_fisher_bar = ((L_bar.reshape(-1, 1) - dbsqdtheta_p) @ ((L_bar.reshape(-1, 1) - dbsqdtheta_p).T)) / sigma_sq_bar
     return I_fisher_bar
 
 

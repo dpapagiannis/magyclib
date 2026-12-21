@@ -512,7 +512,7 @@ def _theta_to_b_D(theta: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
         d_matrix (np.ndarray): The matrix D as a (3, 3) numpy array.
     """
     c, e_matrix = _theta_to_c_E(theta)
-    s_matrix, u_matrix = np.linalg.eig(e_matrix)
+    s_matrix, u_matrix = np.linalg.eigh(e_matrix)
     w_matrix = -np.eye(3) + np.sqrt(np.eye(3) + np.diag(s_matrix))
     d_matrix = u_matrix @ w_matrix @ u_matrix.T
     # Calculate b  using  the  inverse of (I+D)

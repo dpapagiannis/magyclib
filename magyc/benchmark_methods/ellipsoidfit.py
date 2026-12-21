@@ -10,6 +10,7 @@ Functions:
 Authors: Sebastián Rodríguez-Martínez
 Contact: srodriguez@mbari.org
 """
+
 import warnings
 from typing import Tuple, Union
 
@@ -89,15 +90,14 @@ def ellipsoid_fit(magnetic_field: Union[np.ndarray, list]) -> Tuple[np.ndarray, 
 
     r_matrix = translation_matrix.dot(a_matrix).dot(translation_matrix.T)
 
-    evals, evecs = np.linalg.eig(r_matrix[:3, :3] / -r_matrix[3, 3])
-    evecs = evecs.T
+    evals, evecs = np.linalg.eigh(r_matrix[:3, :3] / -r_matrix[3, 3])
 
     radii = np.sqrt(1.0 / np.abs(evals))
     radii *= np.sign(evals)
 
     a, b, c = radii
-    r = (a * b * c) ** (1. / 3.)
-    D = np.array([[r/a, 0., 0.], [0., r/b, 0.], [0., 0., r/c]])
+    r = (a * b * c) ** (1.0 / 3.0)
+    D = np.array([[r / a, 0.0, 0.0], [0.0, r / b, 0.0], [0.0, 0.0, r / c]])
     transformation = evecs.dot(D).dot(evecs.T)
 
     hard_iron = center.reshape(3, 1)
@@ -185,8 +185,8 @@ def ellipsoid_fit_fang(magnetic_field: Union[np.ndarray, list]) -> Tuple[np.ndar
     a = np.concatenate([a_1, a_2], axis=0).flatten()
 
     # Determine A and b
-    a_matrix = np.array([[a[0], a[1]/2, a[3]/2], [a[1]/2, a[2], a[4]/2], [a[3]/2, a[4]/2, a[5]]])
-    hard_iron = np.linalg.inv(-2*a_matrix) @ np.vstack(a[6:9])
+    a_matrix = np.array([[a[0], a[1] / 2, a[3] / 2], [a[1] / 2, a[2], a[4] / 2], [a[3] / 2, a[4] / 2, a[5]]])
+    hard_iron = np.linalg.inv(-2 * a_matrix) @ np.vstack(a[6:9])
 
     # Determine G and M
     u, s, vh = np.linalg.svd(a_matrix)
